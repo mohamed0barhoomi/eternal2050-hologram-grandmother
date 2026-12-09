@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ETERNAL 2050</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="/css/style.css">
+<script type="importmap">
+{ "imports": {
+  "three": "/vendor/three/build/three.module.js",
+  "three/addons/": "/vendor/three/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<canvas id="view"></canvas>
+
+<!-- Intro -->
+<div id="intro" class="screen">
+  <div class="intro-bg"></div>
+  <div class="intro-inner">
+    <div class="brand-sub">ETERNAL MEMORIAL SERVICES · YEAR 2050</div>
+    <h1 class="brand">ETERNAL <span>2050</span></h1>
+    <p class="tagline">Beyond Memory. Beyond Technology. Together Again.</p>
+    <div id="loadbar"><div id="loadfill"></div></div>
+    <div id="loadtext">Preparing the sanctuary…</div>
+    <div id="who">
+      <div class="who-t">CHOOSE YOUR CHARACTER</div>
+      <div id="chars">
+        <button class="char" data-avatar="brunette"><span class="cimg"><img src="/assets/char-brunette.png" alt=""></span><b>Aurora</b><small>Woman · gold hologram</small></button>
+        <button class="char" data-avatar="avatarsdk"><span class="cimg"><img src="/assets/char-avatarsdk.png" alt=""></span><b>Atlas</b><small>Man · green hologram</small></button>
+      </div>
+      <input id="myname" maxlength="20" placeholder="Your first name" autocomplete="off">
+    </div>
+    <button id="enter" disabled>ENTER THE SANCTUARY</button>
+    <div class="intro-grid">
+      <div><b>Move</b> W A S D · <b>Look</b> mouse · <b>Run</b> Shift</div>
+      <div><b>Talk</b> just speak (headset recommended) · <b>Type</b> Enter</div>
+      <div><b>Interact</b> E · <b>Use / cut</b> left click · <b>Menu</b> Esc</div>
+    </div>
+    <div class="quality">Visual quality
+      <select id="quality"><option value="low">Performance</option><option value="medium" selected>Balanced</option><option value="high">Cinematic</option></select>
+    </div>
+    <p class="ethic">The person you meet is an AI reconstruction built from preserved memories. It is not the person themselves.</p>
+  </div>
+</div>
+
+<!-- HUD -->
+<div id="hud" class="hidden">
+  <div id="crosshair"></div>
+  <div id="prompt"></div>
+  <div id="status"><span class="dot"></span><span id="statustext">Sanctuary</span><span id="micwrap" title="Microphone level"><span id="micmeter"></span></span></div>
+  <div id="location"></div>
+  <div id="subs"><div id="you"></div><div id="her"></div></div>
+  <div id="toast"></div>
+  <div id="hint"></div>
+  <input id="typebox" class="hidden" placeholder="Type to Iness and press Enter…" autocomplete="off">
+  <div id="vignette"></div>
+  <div id="flash"></div>
+</div>
+
+<!-- Pause -->
+<div id="pause" class="screen hidden">
+  <div class="panel">
+    <h2>PAUSED</h2>
+    <button data-act="resume" class="primary">Resume</button>
+    <button class="hostonly" data-act="interrupt">Interrupt her speech</button>
+    <button class="hostonly" data-act="memorial">Return to the memorial</button>
+    <button class="hostonly" data-act="home">Go to the home</button>
+    <button data-act="about">About this reconstruction</button>
+    <div class="settings">
+      <label>Her voice volume <input type="range" id="vol" min="0" max="1.5" step="0.05" value="1"></label>
+      <label>Ambient sound <input type="range" id="amb" min="0" max="1" step="0.05" value="0.3"></label>
+      <label class="hostonly">Mic sensitivity <input type="range" id="sens" min="1" max="10" step="0.5" value="5"></label>
+      <label>Mouse sensitivity <input type="range" id="msens" min="0.3" max="2" step="0.1" value="1"></label>
+      <label><input type="checkbox" id="subsOn" checked> Subtitles</label>
+      <label class="hostonly"><input type="checkbox" id="bargeOn" checked> Allow interrupting by voice</label>
+      <label class="hostonly">Microphone <select id="micSel"><option>Default</option></select></label>
+      <label class="hostonly"><input type="checkbox" id="pttOnly"> Push-to-talk only (hold V to speak) - use if there is music or noise around</label>
+      <label>Quality <select id="quality2"><option value="low">Performance</option><option value="medium">Balanced</option><option value="high">Cinematic</option></select></label>
+    </div>
+    <button data-act="forget" class="danger hostonly">End & forget this conversation</button>
+  </div>
+  <div id="about" class="panel hidden"></div>
+</div>
+
+<script type="module" src="/js/main.js"></script>
+</body>
+</html>

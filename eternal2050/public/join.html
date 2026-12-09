@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>Join ETERNAL 2050</title>
+<link rel="stylesheet" href="/css/join.css">
+</head>
+<body>
+<header><div class="sub">ETERNAL MEMORIAL SERVICES · 2050</div><h1>ETERNAL <span>2050</span></h1></header>
+
+<a id="play3d" href="/play">💻 On a laptop? <b>Enter the 3D world</b> with your own character</a>
+<section id="login">
+  <p>You are joining the exhibition as a visitor. You will appear as a hologram character on the big screen, and Iness can talk to you.</p>
+  <div class="ct">Choose your character</div>
+  <div id="chars">
+    <button class="char on" data-avatar="brunette"><img src="/assets/char-brunette.png" alt=""><b>Aurora</b><small>gold</small></button>
+    <button class="char" data-avatar="avatarsdk"><img src="/assets/char-avatarsdk.png" alt=""><b>Atlas</b><small>green</small></button>
+  </div>
+  <input id="name" maxlength="20" placeholder="Your first name" autocomplete="given-name">
+  <button id="go">JOIN</button>
+  <div id="err"></div>
+  <p class="small">Iness is an AI reconstruction built from preserved memories. Only your first name and what you type are shared, and only during this session.</p>
+</section>
+
+<section id="room" class="hidden">
+  <div id="me"><img id="myimg" alt=""><div><div>You are <b id="myname"></b></div><div class="small2">Your character <b id="mychar"></b> is standing next to Iness on the big screen.</div></div><button id="change">Change</button></div>
+  <div id="poll" class="hidden"><div id="pq"></div><div id="po"></div></div>
+  <div id="feed"></div>
+  <div class="acts"><button data-k="wave">👋 Wave</button><button data-k="heart">❤️ Send love</button></div>
+  <form id="f"><input id="msg" maxlength="200" placeholder="Ask Iness something…" autocomplete="off"><button>Send</button></form>
+  <div id="note"></div>
+</section>
+<script src="/js/join.js"></script>
+</body>
+</html>
